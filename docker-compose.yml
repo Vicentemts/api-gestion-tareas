@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tareas
+      POSTGRES_USER: tareas
+      POSTGRES_PASSWORD: tareas
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tareas -d tareas"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://db:5432/tareas
+      DB_USER: tareas
+      DB_PASSWORD: tareas
+      # Cambia esto en producción (mínimo 32 caracteres)
+      JWT_SECRET: ${JWT_SECRET:-clave-solo-para-desarrollo-cambiala-en-produccion-1234567890}
+
+volumes:
+  pgdata:
