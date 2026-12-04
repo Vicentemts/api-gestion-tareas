@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: api-gestion-tareas
+  datasource:
+    # Por defecto usa H2 en memoria: no necesitas instalar nada para probar.
+    url: jdbc:h2:mem:tareasdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    # En producción define JWT_SECRET (mínimo 32 caracteres).
+    secret: ${JWT_SECRET:clave-solo-para-desarrollo-cambiala-en-produccion-1234567890}
+    expiracion-minutos: 60

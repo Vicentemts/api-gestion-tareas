@@ -1,0 +1,9 @@
+# Se activa con SPRING_PROFILES_ACTIVE=postgres (ver docker-compose.yml)
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tareas}
+    username: ${DB_USER:tareas}
+    password: ${DB_PASSWORD:tareas}
+  jpa:
+    hibernate:
+      ddl-auto: update
